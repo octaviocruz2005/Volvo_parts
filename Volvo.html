@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VOLVO PARTS DIÉSEL</title>
+    <style>
+        /* ===== RESET Y BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #1e2a3a;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: #0b1c33;
+            color: white;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #4fc3f7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #e0e7ef;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.4rem;
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #e53935;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* ===== SECCIONES ===== */
+        .page {
+            display: none;
+            padding: 2rem 2rem 4rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            min-height: 80vh;
+        }
+        .page.active {
+            display: block;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: #003057;
+            color: white;
+            padding: 3rem 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin: 0.5rem 0 1rem;
+        }
+        .btn-primary {
+            background: #1e88e5;
+            border: none;
+            color: white;
+            padding: 0.7rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover {
+            background: #1565c0;
+        }
+
+        /* ===== ESTADÍSTICAS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #003057;
+        }
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        /* ===== NUEVA SECCIÓN: PRODUCTOS MÁS VENDIDOS ===== */
+        .best-sellers {
+            margin: 2.5rem 0 2.5rem;
+        }
+        .best-sellers h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #0b1c33;
+        }
+        .best-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+        .best-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            position: relative;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .best-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        .best-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff9800;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+        .best-card .icon {
+            font-size: 2.4rem;
+            margin-bottom: 0.3rem;
+        }
+        .best-card h4 {
+            font-size: 0.95rem;
+            margin: 0.2rem 0;
+            color: #1e2a3a;
+        }
+        .best-card .sku {
+            font-size: 0.7rem;
+            color: #999;
+        }
+        .best-card .price {
+            font-weight: 700;
+            color: #003057;
+            font-size: 1.05rem;
+            margin: 0.3rem 0 0.5rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #003057;
+            color: #003057;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #003057;
+            color: white;
+        }
+
+        /* ===== CATÁLOGO ===== */
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .catalog-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .filters button {
+            background: white;
+            border: 1px solid #d0d7de;
+            border-radius: 20px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filters button.active,
+        .filters button:hover {
+            background: #003057;
+            color: white;
+            border-color: #003057;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1.2rem 1rem 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.15s, box-shadow 0.15s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-card .icon {
+            font-size: 2.6rem;
+            margin-bottom: 0.3rem;
+        }
+        .product-card h4 {
+            font-size: 1rem;
+            margin: 0.2rem 0;
+        }
+        .product-card .sku {
+            font-size: 0.75rem;
+            color: #777;
+        }
+        .product-card .stock {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.3rem 0;
+        }
+        .product-card .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #003057;
+            margin: 0.3rem 0 0.6rem;
+        }
+        .btn-add {
+            background: #28a745;
+            border: none;
+            color: white;
+            padding: 0.5rem 0;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: auto;
+        }
+        .btn-add:hover {
+            background: #1e7e34;
+        }
+
+        /* ===== CARRITO ===== */
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .cart-table th {
+            background: #003057;
+            color: white;
+            padding: 0.8rem 1rem;
+            text-align: left;
+        }
+        .cart-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .cart-table .qty-input {
+            width: 60px;
+            padding: 0.3rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .btn-remove {
+            background: #dc3545;
+            border: none;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .btn-remove:hover {
+            background: #b02a37;
+        }
+
+        .cart-summary {
+            margin-top: 2rem;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            max-width: 360px;
+            margin-left: auto;
+        }
+        .cart-summary p {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            margin: 0.4rem 0;
+        }
+        .cart-summary .total {
+            font-weight: 700;
+            font-size: 1.4rem;
+            border-top: 2px solid #e9ecef;
+            padding-top: 0.6rem;
+            margin-top: 0.6rem;
+        }
+
+        .btn-checkout {
+            background: #28a745;
+            border: none;
+            color: white;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .btn-checkout:hover {
+            background: #1e7e34;
+        }
+
+        /* ===== PAGO ===== */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 700px) {
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .payment-form {
+            background: white;
+            padding: 1.8rem 2rem;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .payment-form label {
+            display: block;
+            font-weight: 600;
+            margin: 0.8rem 0 0.2rem;
+            font-size: 0.9rem;
+        }
+        .payment-form input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .payment-method {
+            background: #e8f5e9;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid #28a745;
+            margin: 1.2rem 0;
+        }
+        .payment-method strong {
+            color: #1e7e34;
+        }
+
+        .btn-confirm {
+            background: #28a745;
+            border: none;
+            color: white;
+            padding: 0.9rem;
+            width: 100%;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .btn-confirm:hover {
+            background: #1e7e34;
+        }
+
+        /* ===== SOBRE NOSOTROS / CONTACTO ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 700px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .about-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .about-card h3 {
+            color: #003057;
+            margin-bottom: 0.6rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            line-height: 1.8;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 0.6rem 1rem;
+                gap: 0.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1e2a3a;
+            color: white;
+            padding: 0.8rem 1.6rem;
+            border-radius: 30px;
+            font-weight: 500;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            z-index: 999;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .toast.success {
+            background: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">VOLVO <span>PARTS</span> DIÉSEL</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('inicio')">Inicio</a></li>
+            <li><a onclick="showPage('catalogo')">Catálogo</a></li>
+            <li><a onclick="showPage('carrito')">Carrito</a></li>
+            <li><a onclick="showPage('pago')">Pago</a></li>
+            <li><a onclick="showPage('nosotros')">Nosotros</a></li>
+            <li><a onclick="showPage('contacto')">Contacto</a></li>
+        </ul>
+        <div class="cart-icon" onclick="showPage('carrito')">
+            🛒
+            <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+    </nav>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ============================================================ -->
+    <!-- ===== PÁGINA: INICIO ===== -->
+    <!-- ============================================================ -->
+    <section id="page-inicio" class="page active">
+        <div class="hero">
+            <div>
+                <h1>REFACCIONES ORIGINALES VOLVO DIÉSEL</h1>
+                <p>Potencia, Fiabilidad y Rendimiento para tu Tractocamión</p>
+                <button class="btn-primary" onclick="showPage('catalogo')">📦 Explorar Catálogo</button>
+            </div>
+            <div style="font-size: 4rem;">🚛</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number">450+</div>
+                <div class="label">Refacciones disponibles</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">1,500+</div>
+                <div class="label">Clientes satisfechos</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">4.9</div>
+                <div class="label">Calificación promedio</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">24/7</div>
+                <div class="label">Envíos rápidos</div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- NUEVA SECCIÓN: PRODUCTOS MÁS VENDIDOS (SOLO AÑADIDO)      -->
+        <!-- ========================================================= -->
+        <div class="best-sellers">
+            <h2>⭐ Productos Más Vendidos</h2>
+            <div class="best-grid">
+                <div class="best-card">
+                    <span class="best-badge">🔥 Top 1</span>
+                    <div class="icon">🔧</div>
+                    <h4>Inyector Diésel D13</h4>
+                    <div class="sku">VOL-98745</div>
+                    <div class="price">$8,450 MXN</div>
+                    <button class="btn-outline" onclick="showPage('catalogo')">Ver en catálogo</button>
+                </div>
+                <div class="best-card">
+                    <span class="best-badge">🔥 Top 2</span>
+                    <div class="icon">⚙️</div>
+                    <h4>Turbocargador VGT</h4>
+                    <div class="sku">VOL-12345</div>
+                    <div class="price">$24,100 MXN</div>
+                    <button class="btn-outline" onclick="showPage('catalogo')">Ver en catálogo</button>
+                </div>
+                <div class="best-card">
+                    <span class="best-badge">🔥 Top 3</span>
+                    <div class="icon">🛞</div>
+                    <h4>Pastillas de Freno</h4>
+                    <div class="sku">VOL-77665</div>
+                    <div class="price">$2,100 MXN</div>
+                    <button class="btn-outline" onclick="showPage('catalogo')">Ver en catálogo</button>
+                </div>
+                <div class="best-card">
+                    <span class="best-badge">⭐ Más vendido</span>
+                    <div class="icon">🔧</div>
+                    <h4>Filtro de Aceite OEM</h4>
+                    <div class="sku">VOL-44321</div>
+                    <div class="price">$650 MXN</div>
+                    <button class="btn-outline" onclick="showPage('catalogo')">Ver en catálogo</button>
+                </div>
+                <div class="best-card">
+                    <span class="best-badge">⭐ Más vendido</span>
+                    <div class="icon">💧</div>
+                    <h4>Bomba de Agua D13</h4>
+                    <div class="sku">VOL-56789</div>
+                    <div class="price">$3,250 MXN</div>
+                    <button class="btn-outline" onclick="showPage('catalogo')">Ver en catálogo</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="background:white; border-radius:14px; padding:2rem; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+            <h3 style="color:#003057;">🔧 Calidad garantizada</h3>
+            <p style="color:#444; margin-top:0.4rem;">Todas nuestras refacciones son originales Volvo, con certificación de calidad y garantía directa de fábrica.</p>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ===== PÁGINA: CATÁLOGO ===== -->
+    <!-- ============================================================ -->
+    <section id="page-catalogo" class="page">
+        <div class="catalog-header">
+            <h2>📋 Catálogo de Refacciones</h2>
+            <div class="filters" id="filterContainer">
+                <button class="active" data-filter="todos">Todos</button>
+                <button data-filter="motor">Motor</button>
+                <button data-filter="transmision">Transmisión</button>
+                <button data-filter="frenos">Frenos</button>
+                <button data-filter="electrico">Eléctrico</button>
+            </div>
+        </div>
+
+        <div class="products-grid" id="productGrid">
+            <!-- Los productos se inyectan con JavaScript -->
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ===== PÁGINA: CARRITO ===== -->
+    <!-- ============================================================ -->
+    <section id="page-carrito" class="page">
+        <h2 style="margin-bottom:1.5rem;">🛒 Mi Carrito</h2>
+        <div id="cartContent">
+            <p style="color:#777; font-size:1.1rem;">Tu carrito está vacío.</p>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ===== PÁGINA: PAGO ===== -->
+    <!-- ============================================================ -->
+    <section id="page-pago" class="page">
+        <h2 style="margin-bottom:1.5rem;">💳 Datos de Pago y Envío</h2>
+        <div class="payment-grid">
+            <div class="payment-form">
+                <h3 style="color:#003057; margin-bottom:0.8rem;">📦 Datos de envío</h3>
+                <label>Nombre completo</label>
+                <input type="text" id="pagoNombre" value="Juan Pérez Martínez" />
+
+                <label>Teléfono de contacto</label>
+                <input type="text" id="pagoTelefono" value="81 1234 5678" />
+
+                <label>Dirección completa</label>
+                <input type="text" id="pagoDireccion" value="Av. Volvo #123, Col. Industrial, Monterrey, N.L." />
+
+                <label>Código postal</label>
+                <input type="text" id="pagoCp" value="64700" />
+
+                <label>Ciudad</label>
+                <input type="text" id="pagoCiudad" value="Monterrey" />
+
+                <label>Estado</label>
+                <input type="text" id="pagoEstado" value="Nuevo León" />
+            </div>
+
+            <div>
+                <div class="payment-method">
+                    💰 <strong>Método de pago seleccionado:</strong> Pago CONTRAENTREGA <br />
+                    <span style="font-size:0.9rem; color:#2e7d32;">(Pagas en efectivo al recibir tu pedido)</span>
+                </div>
+
+                <div style="background:white; padding:1.8rem; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+                    <h3 style="color:#003057;">📄 Resumen del pedido</h3>
+                    <div id="pagoResumen" style="margin:1rem 0; font-size:0.95rem; line-height:1.8;">
+                        <p>No hay productos en el carrito.</p>
+                    </div>
+                    <button class="btn-confirm" onclick="confirmarPedido()">✅ Confirmar pedido (Contraentrega)</button>
+                    <p style="font-size:0.8rem; color:#777; margin-top:0.6rem; text-align:center;">📦 Al confirmar, pagarás en efectivo al recibir tu pedido</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ===== PÁGINA: NOSOTROS ===== -->
+    <!-- ============================================================ -->
+    <section id="page-nosotros" class="page">
+        <h2 style="margin-bottom:1.5rem;">🚛 Sobre Nosotros</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>🎯 Misión</h3>
+                <p>Proveer refacciones originales Volvo de la más alta calidad, garantizando la máxima fiabilidad y rendimiento para flotas de tractocamiones en toda la región.</p>
+            </div>
+            <div class="about-card">
+                <h3>👁️ Visión</h3>
+                <p>Ser el distribuidor líder de refacciones Volvo en México, reconocido por nuestra excelencia en servicio, disponibilidad de inventario y soporte técnico especializado.</p>
+            </div>
+            <div class="about-card" style="grid-column:1/-1;">
+                <h3>⭐ Nuestros Valores</h3>
+                <p>🔧 Calidad Garantizada | 🤝 Compromiso con el Cliente | ⚡ Entregas Oportunas | 💡 Innovación Constante | 🌱 Sostenibilidad</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ===== PÁGINA: CONTACTO ===== -->
+    <!-- ============================================================ -->
+    <section id="page-contacto" class="page">
+        <h2 style="margin-bottom:1.5rem;">📞 Contacto</h2>
+        <div class="about-grid">
+            <div class="contact-info">
+                <p>📍 <strong>Dirección:</strong><br />Av. Volvo #123, Col. Industrial<br />Monterrey, N.L. México</p>
+                <p>📧 <strong>Email:</strong><br />ventas@volvoparts.mx</p>
+                <p>📱 <strong>Teléfono:</strong><br />(81) 1234-5678</p>
+                <p>⏰ <strong>Horario:</strong><br />Lun – Vie: 8:00 – 18:00 hrs</p>
+            </div>
+            <div style="background:white; border-radius:14px; padding:1.8rem; box-shadow:0 2px 8px rgba(0,0,0,0.05); display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:200px; color:#777;">
+                <div style="font-size:4rem;">📍</div>
+                <p style="margin-top:0.5rem; font-weight:500;">Mapa interactivo (simulado)</p>
+                <p style="font-size:0.85rem;">Encuéntranos en nuestra sucursal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <!-- ============================================================ -->
+    <script>
+        // =============================================================
+        // 1.  BASE DE DATOS DE PRODUCTOS
+        // =============================================================
+        const productos = [{
+            id: 1,
+            nombre: 'Inyector Diésel D13',
+            sku: 'VOL-98745',
+            precio: 8450,
+            stock: 15,
+            categoria: 'motor',
+            icono: '🔧'
+        }, {
+            id: 2,
+            nombre: 'Turbocargador VGT',
+            sku: 'VOL-12345',
+            precio: 24100,
+            stock: 11,
+            categoria: 'motor',
+            icono: '⚙️'
+        }, {
+            id: 3,
+            nombre: 'Filtro de Aceite OEM',
+            sku: 'VOL-44321',
+            precio: 650,
+            stock: 8,
+            categoria: 'motor',
+            icono: '🔧'
+        }, {
+            id: 4,
+            nombre: 'Bomba de Agua D13',
+            sku: 'VOL-56789',
+            precio: 3250,
+            stock: 5,
+            categoria: 'motor',
+            icono: '💧'
+        }, {
+            id: 5,
+            nombre: 'Kit de Embrague I-Shift',
+            sku: 'VOL-11223',
+            precio: 12900,
+            stock: 3,
+            categoria: 'transmision',
+            icono: '⚙️'
+        }, {
+            id: 6,
+            nombre: 'Sensor de Oxígeno',
+            sku: 'VOL-99887',
+            precio: 1850,
+            stock: 20,
+            categoria: 'electrico',
+            icono: '📡'
+        }, {
+            id: 7,
+            nombre: 'Válvula EGR',
+            sku: 'VOL-55443',
+            precio: 5670,
+            stock: 7,
+            categoria: 'motor',
+            icono: '🔧'
+        }, {
+            id: 8,
+            nombre: 'Correa de Distribución',
+            sku: 'VOL-33221',
+            precio: 890,
+            stock: 12,
+            categoria: 'motor',
+            icono: '🔄'
+        }, {
+            id: 9,
+            nombre: 'Pastillas de Freno Delanteras',
+            sku: 'VOL-77665',
+            precio: 2100,
+            stock: 9,
+            categoria: 'frenos',
+            icono: '🛞'
+        }, {
+            id: 10,
+            nombre: 'Disco de Freno Trasero',
+            sku: 'VOL-88994',
+            precio: 3800,
+            stock: 6,
+            categoria: 'frenos',
+            icono: '🛞'
+        }, {
+            id: 11,
+            nombre: 'Batería 12V 100Ah',
+            sku: 'VOL-22334',
+            precio: 4200,
+            stock: 14,
+            categoria: 'electrico',
+            icono: '🔋'
+        }, {
+            id: 12,
+            nombre: 'Alternador 24V 150A',
+            sku: 'VOL-55667',
+            precio: 7800,
+            stock: 4,
+            categoria: 'electrico',
+            icono: '⚡'
+        }];
+
+        // =============================================================
+        // 2.  CARRITO (se guarda en localStorage)
+        // =============================================================
+        let carrito = [];
+
+        function cargarCarrito() {
+            const data = localStorage.getItem('volvoCarrito');
+            if (data) {
+                try { carrito = JSON.parse(data); } catch (e) { carrito = []; }
+            }
+            actualizarBadge();
+        }
+
+        function guardarCarrito() {
+            localStorage.setItem('volvoCarrito', JSON.stringify(carrito));
+            actualizarBadge();
+        }
+
+        function actualizarBadge() {
+            const total = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            document.getElementById('cartBadge').textContent = total;
+        }
+
+        // =============================================================
+        // 3.  AÑADIR / QUITAR DEL CARRITO
+        // =============================================================
+        function addToCart(productId) {
+            const prod = productos.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existente = carrito.find(item => item.id === productId);
+            if (existente) {
+                if (existente.cantidad < prod.stock) {
+                    existente.cantidad++;
+                } else {
+                    mostrarToast('⚠️ Stock insuficiente', '');
+                    return;
+                }
+            } else {
+                carrito.push({ id: prod.id, nombre: prod.nombre, sku: prod.sku, precio: prod.precio, cantidad: 1,
+                    stock: prod.stock });
+            }
+            guardarCarrito();
+            mostrarToast(`✅ ${prod.nombre} añadido al carrito`, 'success');
+            renderizarCatalogo(); // actualiza botones
+        }
+
+        function removeFromCart(productId) {
+            carrito = carrito.filter(item => item.id !== productId);
+            guardarCarrito();
+            renderizarCarrito();
+            renderizarCatalogo();
+            mostrarToast('🗑️ Producto eliminado del carrito', '');
+        }
+
+        function updateQuantity(productId, nuevaCantidad) {
+            const item = carrito.find(i => i.id === productId);
+            if (!item) return;
+            const prod = productos.find(p => p.id === productId);
+            if (nuevaCantidad < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            if (nuevaCantidad > prod.stock) {
+                mostrarToast(`⚠️ Solo hay ${prod.stock} unidades disponibles`, '');
+                return;
+            }
+            item.cantidad = nuevaCantidad;
+            guardarCarrito();
+            renderizarCarrito();
+            renderizarCatalogo();
+        }
+
+        // =============================================================
+        // 4.  RENDERIZAR CATÁLOGO
+        // =============================================================
+        let filtroActual = 'todos';
+
+        function renderizarCatalogo() {
+            const grid = document.getElementById('productGrid');
+            const filtrados = filtroActual === 'todos' ?
+                productos :
+                productos.filter(p => p.categoria === filtroActual);
+
+            grid.innerHTML = filtrados.map(prod => {
+                const enCarrito = carrito.find(i => i.id === prod.id);
+                const cantidadEnCarrito = enCarrito ? enCarrito.cantidad : 0;
+                const stockAgotado = prod.stock === 0;
+                const yaSinStock = enCarrito && enCarrito.cantidad >= prod.stock;
+
+                let btnHtml = '';
+                if (stockAgotado) {
+                    btnHtml = `<button class="btn-add" style="background:#999; cursor:not-allowed;" disabled>Sin stock</button>`;
+                } else if (enCarrito) {
+                    btnHtml = `
+                        <div style="display:flex; align-items:center; gap:0.4rem; justify-content:center; margin-top:auto;">
+                            <button class="btn-add" style="background:#dc3545; padding:0.3rem 0.8rem;" onclick="updateQuantity(${prod.id}, ${cantidadEnCarrito - 1})">−</button>
+                            <span style="font-weight:600; min-width:24px;">${cantidadEnCarrito}</span>
+                            <button class="btn-add" style="background:#28a745; padding:0.3rem 0.8rem;" onclick="updateQuantity(${prod.id}, ${cantidadEnCarrito + 1})" ${yaSinStock ? 'disabled style="background:#999;cursor:not-allowed;"' : ''}>+</button>
+                        </div>
+                    `;
+                } else {
+                    btnHtml = `<button class="btn-add" onclick="addToCart(${prod.id})">+ Añadir al carrito</button>`;
+                }
+
+                return `
+                    <div class="product-card">
+                        <div class="icon">${prod.icono}</div>
+                        <h4>${prod.nombre}</h4>
+                        <div class="sku">${prod.sku}</div>
+                        <div class="stock" style="color:${prod.stock < 5 ? '#e53935' : '#28a745'}">
+                            Stock: ${prod.stock} unidades
+                        </div>
+                        <div class="price">$${prod.precio.toLocaleString()} MXN</div>
+                        ${btnHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =============================================================
+        // 5.  RENDERIZAR CARRITO
+        // =============================================================
+        function renderizarCarrito() {
+            const container = document.getElementById('cartContent');
+            if (carrito.length === 0) {
+                container.innerHTML = `<p style="color:#777; font-size:1.1rem;">🛒 Tu carrito está vacío.</p>`;
+                return;
+            }
+
+            let html = `
+                <table class="cart-table">
+                    <thead><tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio unit.</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr></thead>
+                    <tbody>
+            `;
+            let total = 0;
+            carrito.forEach(item => {
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
+                html += `
+                    <tr>
+                        <td><strong>${item.nombre}</strong><br/><span style="font-size:0.75rem;color:#777;">${item.sku}</span></td>
+                        <td>
+                            <input type="number" class="qty-input" value="${item.cantidad}" min="1" max="${item.stock}" 
+                                   onchange="updateQuantity(${item.id}, parseInt(this.value))" />
+                        </td>
+                        <td>$${item.precio.toLocaleString()}</td>
+                        <td>$${subtotal.toLocaleString()}</td>
+                        <td><button class="btn-remove" onclick="removeFromCart(${item.id})">Eliminar</button></td>
+                    </tr>
+                `;
+            });
+            html += `
+                    </tbody>
+                </table>
+                <div class="cart-summary">
+                    <p><span>Subtotal</span> <span>$${total.toLocaleString()}</span></p>
+                    <p><span>Envío</span> <span>$0 (Contraentrega)</span></p>
+                    <p class="total"><span>TOTAL</span> <span>$${total.toLocaleString()}</span></p>
+                    <button class="btn-checkout" onclick="showPage('pago')">💳 Proceder al pago</button>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        // =============================================================
+        // 6.  PAGO - RESUMEN Y CONFIRMACIÓN
+        // =============================================================
+        function renderizarResumenPago() {
+            const container = document.getElementById('pagoResumen');
+            if (carrito.length === 0) {
+                container.innerHTML = `<p style="color:#777;">No hay productos en el carrito.</p>`;
+                return;
+            }
+            let html = '';
+            let total = 0;
+            carrito.forEach(item => {
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
+                html += `<p style="display:flex;justify-content:space-between;margin:0.2rem 0;">
+                            <span>${item.nombre} x${item.cantidad}</span>
+                            <span>$${subtotal.toLocaleString()}</span>
+                        </p>`;
+            });
+            html += `<hr style="margin:0.6rem 0;border-color:#e9ecef;" />
+                     <p style="display:flex;justify-content:space-between;font-weight:600;font-size:1.1rem;">
+                         <span>TOTAL</span>
+                         <span>$${total.toLocaleString()}</span>
+                     </p>
+                     <p style="font-size:0.85rem;color:#28a745;margin-top:0.2rem;">✅ Pago contraentrega</p>`;
+            container.innerHTML = html;
+        }
+
+        function confirmarPedido() {
+            if (carrito.length === 0) {
+                mostrarToast('⚠️ Tu carrito está vacío', '');
+                return;
+            }
+            const nombre = document.getElementById('pagoNombre').value.trim() || 'Cliente';
+            const direccion = document.getElementById('pagoDireccion').value.trim() || 'Sin dirección';
+            const telefono = document.getElementById('pagoTelefono').value.trim() || 'Sin teléfono';
+
+            const total = carrito.reduce((sum, i) => sum + i.precio * i.cantidad, 0);
+
+            alert(
+                `✅ ¡Pedido confirmado!\n\n` +
+                `Cliente: ${nombre}\n` +
+                `Teléfono: ${telefono}\n` +
+                `Dirección: ${direccion}\n\n` +
+                `Total a pagar: $${total.toLocaleString()} MXN\n` +
+                `Método de pago: CONTRAENTREGA (efectivo al recibir)\n\n` +
+                `📦 Recibirás tu pedido en 24-48 hrs hábiles.`
+            );
+
+            carrito = [];
+            guardarCarrito();
+            renderizarCarrito();
+            renderizarResumenPago();
+            renderizarCatalogo();
+            mostrarToast('🎉 Pedido confirmado con éxito', 'success');
+            showPage('inicio');
+        }
+
+        // =============================================================
+        // 7.  NAVEGACIÓN ENTRE PÁGINAS
+        // =============================================================
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            if (pageId === 'carrito') renderizarCarrito();
+            if (pageId === 'catalogo') renderizarCatalogo();
+            if (pageId === 'pago') renderizarResumenPago();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =============================================================
+        // 8.  FILTROS DEL CATÁLOGO
+        // =============================================================
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('#filterContainer button');
+            if (!btn) return;
+            document.querySelectorAll('#filterContainer button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filtroActual = btn.dataset.filter;
+            renderizarCatalogo();
+        });
+
+        // =============================================================
+        // 9.  TOAST
+        // =============================================================
+        let toastTimeout;
+
+        function mostrarToast(mensaje, tipo = '') {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensaje;
+            toast.className = 'toast' + (tipo ? ' ' + tipo : '');
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        // =============================================================
+        // 10. INICIALIZAR
+        // =============================================================
+        cargarCarrito();
+        renderizarCatalogo();
+        renderizarCarrito();
+        renderizarResumenPago();
+    </script>
+
+</body>
+</html>
